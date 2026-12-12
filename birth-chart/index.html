@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Birth Chart Calculator — Sun, Moon, Rising &amp; Full Natal Chart</title>
+<meta name="description" content="Free birth chart calculator with real astronomy: Sun, Moon and Rising signs, all ten planets, Placidus or Whole Sign houses, aspects and interpretations. No sign-up, and your birth data never leaves your browser.">
+<link rel="canonical" href="https://oddjack0.github.io/moonphase-tarot/birth-chart/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Birth Chart Calculator — MoonPhase Tarot">
+<meta property="og:description" content="Your Big Three, full natal chart wheel, houses, aspects and interpretations — calculated privately in your browser. Free, no sign-up.">
+<meta property="og:url" content="https://oddjack0.github.io/moonphase-tarot/birth-chart/">
+<meta property="og:image" content="https://oddjack0.github.io/moonphase-tarot/assets/signs/leo.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="birth-chart.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free Birth Chart Calculator","url":"https://oddjack0.github.io/moonphase-tarot/birth-chart/","applicationCategory":"EntertainmentApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"description":"Free natal chart calculator: Sun, Moon, Rising, planets, houses and aspects, calculated privately in your browser."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://oddjack0.github.io/moonphase-tarot/"},{"@type":"ListItem","position":2,"name":"Birth Chart Calculator","item":"https://oddjack0.github.io/moonphase-tarot/birth-chart/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What do I need for an accurate birth chart?","acceptedAnswer":{"@type":"Answer","text":"Your birth date, birth time as exactly as you know it, and birthplace. The Ascendant changes sign roughly every two hours, so the time matters most for your Rising sign and houses. If you don't know your birth time, use the unknown-time mode: you still get accurate planet signs, and we flag it if your Moon changed sign that day."}},{"@type":"Question","name":"Is my birth data private?","acceptedAnswer":{"@type":"Answer","text":"Yes. The whole calculation runs in your browser. Nothing you type is sent to a server, stored, or tracked — there is no sign-up and no analytics on this page."}},{"@type":"Question","name":"Placidus or Whole Sign houses — which should I use?","acceptedAnswer":{"@type":"Answer","text":"Placidus is the most common system in modern Western astrology and is our default. Whole Sign is the older Hellenistic system, popular again today. Your planet signs and degrees are identical either way; only house placements change. Try both and see which reading fits your life."}},{"@type":"Question","name":"Why does my Rising sign differ from another website?","acceptedAnswer":{"@type":"Answer","text":"Almost always the timezone. Daylight saving, historical offset changes and birthplaces near timezone borders trip up many calculators. This page shows you the exact timezone, UTC offset and UTC instant it used, and lets you override them, so you can check our working."}}]}</script>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar"><a href="../index.html">&#8592; Home</a><a class="brand" href="../index.html"><span class="moon-glyph">&#9789;</span> Moon<em>Phase</em> Tarot</a><a href="../index.html#daily">Today&rsquo;s Reading</a></div>
+<p class="crumb"><a href="../index.html">Home</a> &rsaquo; Birth Chart Calculator</p>
+
+<div class="hero">
+<div class="eyebrow">Free natal chart &middot; no sign-up &middot; private by design</div>
+<h1>Free Birth Chart <em>Calculator</em></h1>
+<p class="lede">Your Sun, Moon and Rising signs, the full chart wheel, every planet, house and aspect — calculated with real astronomy, interpreted in plain warm language, and computed entirely on your device.</p>
+<div class="rule"></div>
+</div>
+
+<section>
+<div class="toolbox" id="toolbox">
+<span class="tag">Your Birth Details</span>
+<div class="frow">
+<div class="fld"><label for="bcName">First name (optional, for your chart image)</label><input type="text" id="bcName" autocomplete="off" placeholder="e.g. Alex"></div>
+</div>
+<div class="frow">
+<div class="fld"><label for="bcDate">Birth date</label><input type="date" id="bcDate" min="1700-01-01" max="2200-12-31"></div>
+<div class="fld"><label for="bcTime">Birth time</label><input type="time" id="bcTime"></div>
+<div class="fld" style="justify-content:flex-end"><label class="check"><input type="checkbox" id="bcUnknownTime"><span>I don&rsquo;t know my birth time</span></label></div>
+</div>
+<div class="frow">
+<div class="fld wide"><label for="bcCity">Birthplace — start typing a city</label>
+<input type="text" id="bcCity" autocomplete="off" placeholder="e.g. New York, London, Sydney…" aria-expanded="false" role="combobox" aria-autocomplete="list">
+<div class="ac-list" id="bcCityList" role="listbox"></div>
+<div><span class="chip" id="bcCityChip"></span></div>
+<p class="hint" id="bcCityHint">34,000+ cities with their timezones. Small town not listed? Use the manual option below with the nearest city&rsquo;s timezone.</p>
+</div>
+</div>
+<details class="manual" id="bcManual">
+<summary>Manual coordinates &amp; timezone override (small towns, historical births, checking our working)</summary>
+<div class="frow">
+<div class="fld"><label for="bcLat">Latitude (−90 to 90, south is negative)</label><input type="number" id="bcLat" step="0.0001" placeholder="40.7128"></div>
+<div class="fld"><label for="bcLon">Longitude (−180 to 180, west is negative)</label><input type="number" id="bcLon" step="0.0001" placeholder="-74.0060"></div>
+</div>
+<div class="frow">
+<div class="fld wide"><label for="bcTzSelect">Timezone (IANA — handles historical daylight saving)</label><select id="bcTzSelect"><option value="">— use the birthplace timezone —</option></select></div>
+<div class="fld"><label for="bcOffset">…or fixed UTC offset (hours)</label><input type="number" id="bcOffset" step="0.25" min="-14" max="14" placeholder="e.g. -4"></div>
+</div>
+<p class="hint">Filling in latitude/longitude here overrides the city. Choosing a timezone or a fixed offset overrides the city&rsquo;s timezone. Leave blank to use the city as-is.</p>
+</details>
+<div class="frow" style="align-items:center">
+<div class="fld" style="flex:0 1 auto"><label>House system</label>
+<span class="seg" id="bcHouseSeg"><button type="button" data-system="placidus" class="sel">Placidus</button><button type="button" data-system="whole">Whole Sign</button></span>
+</div>
+</div>
+<div id="bcTimeWarn"></div>
+<div class="privacy"><b>Your birth data never leaves this browser.</b> There is no server calculation, no account, no tracking and no analytics on this page — close the tab and it&rsquo;s gone. That&rsquo;s not a limitation; it&rsquo;s the point.</div>
+<p style="text-align:center"><button class="btn" id="bcGo">Calculate My Birth Chart</button></p>
+<p class="error" id="bcError" role="alert"></p>
+</div>
+</section>
+
+<div id="results" aria-live="polite"></div>
+
+<section class="no-print">
+<h2>How It&rsquo;s Calculated — <em>Accuracy &amp; Privacy</em></h2>
+<p class="body"><b style="color:var(--gold-soft)">Real astronomy, not lookup tables.</b> Planet positions come from <a href="https://github.com/cosinekitty/astronomy" target="_blank" rel="noopener">Astronomy Engine</a> (MIT-licensed, by Don Cross), an ephemeris accurate to well under an arcminute for the centuries around your birth — we verified this page against published reference charts and equinox/solstice instants before shipping it. We use the tropical zodiac (signs measured from the March equinox), the standard for Western astrology.</p>
+<p class="body"><b style="color:var(--gold-soft)">Timezones are where charts go wrong</b> — so we show our working. Your birthplace&rsquo;s IANA timezone is resolved with your browser&rsquo;s historical timezone database, including past daylight-saving rules, and the results state the exact zone, UTC offset and UTC instant used. If your birth time fell in the repeated hour when clocks went back, or the skipped hour when they jumped forward, we flag it and let you choose. Births before 1970 deserve extra care: records and rules were patchier, and before standard time (roughly pre-1900) many places kept local mean time, so treat the Rising sign as approximate and check the override options.</p>
+<p class="body"><b style="color:var(--gold-soft)">Houses:</b> Placidus by default, Whole Sign if you prefer the older system. Above about 66.5&deg; latitude Placidus geometry breaks down, so we fall back to Whole Sign and tell you. The North Node shown is the <em>mean</em> node; the Part of Fortune uses the day/night formula based on whether the Sun was above the horizon.</p>
+<p class="body"><b style="color:var(--gold-soft)">Privacy:</b> everything — ephemeris, city search, interpretations, even the downloadable chart image — runs locally in this tab. City data is <a href="https://www.geonames.org" target="_blank" rel="noopener">GeoNames</a> (CC BY 4.0), downloaded once when you first use the city field, and searched on your device.</p>
+</section>
+
+<section class="no-print">
+<h2>Birth Chart <em>Questions</em></h2>
+<div class="faq"><h3>What do I need for an accurate birth chart?</h3><p>Your birth date, birth time as exactly as you know it, and birthplace. The Ascendant changes sign roughly every two hours, so the time matters most for your Rising sign and houses. If you don&rsquo;t know your birth time, tick the box above: you still get accurate planet signs from a noon chart, we hide the Rising sign and houses rather than guess, and we warn you if your Moon changed sign that day.</p></div>
+<div class="faq"><h3>What are the Big Three?</h3><p>Your Sun sign (core identity), Moon sign (emotional nature) and Rising sign or Ascendant (how you come across, and the lens for the whole chart). They&rsquo;re the three placements astrologers read first, and the ones this page leads with — each with its own artwork and a link to the sign&rsquo;s full story.</p></div>
+<div class="faq"><h3>Placidus or Whole Sign houses — which should I use?</h3><p>Placidus is the most common system in modern Western astrology and our default. Whole Sign is the older Hellenistic system, widely used again today. Planet signs and degrees are identical either way; only house placements change. Try both — the toggle recalculates instantly — and keep the reading that fits your life.</p></div>
+<div class="faq"><h3>Why does my Rising sign differ from another website?</h3><p>Almost always the timezone: daylight saving, historical offset changes, or a birthplace near a timezone border. This page shows the exact timezone, offset and UTC instant it used, and lets you override them. If another site disagrees, compare those three numbers first.</p></div>
+<div class="faq"><h3>Is this really free? What&rsquo;s the catch?</h3><p>The chart, wheel, placements, aspects, interpretations, shareable image and basic printout are free, with no sign-up. If you&rsquo;d like a keepsake, there&rsquo;s an optional high-resolution printable pack on our Ko-fi — that&rsquo;s the whole business model, and the free chart is never held hostage to it.</p></div>
+</section>
+
+<section class="no-print"><div class="panel"><h2>Go Deeper</h2>
+<p class="body"><a href="../index.html#zodiac">The Twelve Signs — artwork &amp; full sign stories</a></p>
+<p class="body"><a href="../index.html#compat">Love Compatibility — match two signs</a></p>
+<p class="body"><a href="../yes-no-tarot/">Yes or No Tarot — a one-card answer</a></p>
+<p class="body"><a href="../tarot/three-card-spread/">Three-Card Tarot Spread — past, present &amp; future</a></p>
+<p class="body"><a href="../full-moon-calendar-2026/">Full Moon Calendar 2026</a></p>
+</div></section>
+
+<footer>
+<div class="cols">
+<div>
+<div style="font-family:var(--serif);font-size:1.25rem;color:var(--ink)"><span style="color:var(--gold)">&#9789;</span> Moon<em style="color:var(--gold-soft)">Phase</em> Tarot</div>
+<p style="margin-top:8px;max-width:300px">Free daily tarot, horoscopes, moon phases and birth charts — made with care, updated by the moon.</p>
+</div>
+<div>
+<p style="letter-spacing:.2em;text-transform:uppercase;font-size:.68rem;margin-bottom:10px">Explore</p>
+<p><a href="../index.html#daily">Daily Reading</a></p>
+<p><a href="./">Birth Chart Calculator</a></p>
+<p><a href="../index.html#compat">Compatibility</a></p>
+<p><a href="../index.html#library">Card Library</a></p>
+<p><a href="../full-moon-calendar-2026/">Full Moon Calendar 2026</a></p>
+<p><a href="../yes-no-tarot/">Yes or No Tarot</a></p>
+<p><a href="../tarot/three-card-spread/">Three-Card Spread</a></p>
+<p><a href="../tarot-spreads/">Tarot Spreads</a></p>
+</div>
+<div>
+<p style="letter-spacing:.2em;text-transform:uppercase;font-size:.68rem;margin-bottom:10px">Our Shops</p>
+<p><a href="https://ko-fi.com/oddjack/shop" target="_blank" rel="noopener">Ko-fi — digital downloads</a></p>
+<p><a href="https://www.redbubble.com/people/Odd-jack/shop" target="_blank" rel="noopener">Redbubble — printed goods</a></p>
+<p><a href="https://ko-fi.com/oddjack" target="_blank" rel="noopener">Support us on Ko-fi</a></p>
+</div>
+</div>
+<p class="disc">For entertainment and self-reflection purposes only. Astrology and tarot readings are not a substitute for professional advice on medical, legal, financial or mental-health matters. Birth chart calculations on this page run entirely in your browser; no birth data is ever sent to or stored on a server. Planet positions: Astronomy Engine (MIT). City data: GeoNames (CC BY 4.0).</p>
+<p style="margin-top:14px">&copy; 2026 MoonPhase Tarot &middot; Part of the Odd-jack studio family</p>
+</footer>
+</div>
+<script src="astronomy.browser.min.js"></script>
+<script src="chart-core.js"></script>
+<script src="interpretations.js"></script>
+<script src="birth-chart.js"></script>
+</body>
+</html>
